@@ -25,7 +25,7 @@ describe('createBilincClient', () => {
     expect(call.url).toBe('https://bilinc.space/api/cloud/memory/commit');
     expect(call.body).toEqual({ key: 'k', value: 'v', memoryType: 'semantic', importance: 1, metadata: {}, source: 's' });
     expect(call.headers['Idempotency-Key']).toBe('idem-1');
-    expect(call.headers['User-Agent']).toBe('bilinc-ai-sdk/0.1.0');
+    expect(call.headers['User-Agent']).toBe('bilinc-ai-sdk/0.1.1');
     expect(call.headers['User-Agent']).not.toMatch(/@/);
     expect(call.redirect).toBe('error');
   });

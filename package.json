@@ -1,6 +1,6 @@
 {
   "name": "bilinc-ai-sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Bilinc memory for the Vercel AI SDK: search and save tools plus recall middleware, backed by shared, versioned agent memory.",
   "license": "MIT",
   "author": "ReARC Labs Inc.",

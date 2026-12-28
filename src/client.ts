@@ -3,7 +3,7 @@
  * It covers only the calls this package needs: commit, recall and history.
  */
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.1';
 export const DEFAULT_BASE_URL = 'https://bilinc.space';
 export const RECALL_PROFILES = ['fast', 'balanced', 'verified', 'deep'] as const;
 export const MEMORY_TYPES = ['episodic', 'procedural', 'semantic', 'working', 'spatial'] as const;
@@ -139,6 +139,7 @@ export function createBilincClient(options: BilincClientOptions = {}): BilincCli
     };
     if (idempotencyKey) headers['Idempotency-Key'] = idempotencyKey;
     let response: Response;
+    let text: string;
     try {
       response = await doFetch!(`${baseUrl}${path}`, {
         method: 'POST',
@@ -148,13 +149,14 @@ export function createBilincClient(options: BilincClientOptions = {}): BilincCli
         redirect: 'error',
         signal: AbortSignal.timeout(timeoutMs),
       });
+      // The connection can also drop, or the timeout fire, while the body is still arriving.
+      text = await response.text();
     } catch (error) {
       throw new BilincError(`Bilinc Cloud request failed: ${error instanceof Error ? error.name : 'error'}`, {
         code: 'connection_failed',
         retryable: true,
       });
     }
-    const text = await response.text();
     let payload: unknown = {};
     if (text) {
       try {
