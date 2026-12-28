@@ -1,0 +1,38 @@
+{
+  "name": "bilinc-ai-sdk",
+  "version": "0.1.0",
+  "description": "Bilinc memory for the Vercel AI SDK: search and save tools plus recall middleware, backed by shared, versioned agent memory.",
+  "license": "MIT",
+  "author": "ReARC Labs Inc.",
+  "homepage": "https://bilinc.space/?utm_source=vercel-ai-sdk&utm_medium=integration&utm_campaign=bilinc-ai-sdk",
+  "keywords": ["ai", "ai-sdk", "vercel", "memory", "agent-memory", "bilinc", "tools", "middleware"],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "README.md", "LICENSE", "CHANGELOG.md"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "ai": "^7.0.0"
+  },
+  "devDependencies": {
+    "@ai-sdk/provider": "4.0.39",
+    "@types/node": "^22.19.0",
+    "ai": "7.0.179",
+    "typescript": "5.9.3",
+    "vitest": "3.2.4"
+  }
+}
